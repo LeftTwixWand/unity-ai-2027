@@ -4,7 +4,7 @@ This repository is an autonomous AI game-development template combining **Unity 
 
 ## Repository Layout
 
-- `UnityGame/` — Unity 6 (`6000.2.8f1`) Universal 3D (URP) project with `com.unity.pipeline` (`1.1.0`) pre-installed.
+- `UnityGame/` — Unity 6 (`6000.2.8f1`) Universal 3D (URP) project created with **Unity CLI `1.3.0`** default scaffolding (`com.unity.pipeline` `1.1.0`, `com.unity.cinemachine` `3.1.8`, `runInBackground: 1`, URP material version 10).
   - `Assets/Scripts/Backend/AspireBackendClient.cs` — Runtime client that reads `GAME_BACKEND_URL` injected by Aspire.
   - `Assets/Scripts/Editor/AgentPipelineCommands.cs` — Custom `[CliCommand]` tools (`agent_project_summary`, `agent_spawn_primitive`) exposed automatically to `unity command` and `unity mcp`.
 - `src/UnityAi.AppHost/` — .NET Aspire 17 orchestrator (`AddDotnetProject` + `AddUnity` hosting integration).
@@ -12,7 +12,8 @@ This repository is an autonomous AI game-development template combining **Unity 
 - `src/UnityAi.ServiceDefaults/` — Aspire OpenTelemetry, service discovery, resilience, and health-check defaults.
 - `Directory.Build.props` & `Directory.Build.targets` — Central MSBuild configuration + automatic `RefreshCodeGraph` target that initializes/syncs `.codegraph` across both `src/` and `UnityGame/Assets/**/*.cs` on every `dotnet build`.
 - `eng/unity-cli.js` & `eng/npx-mcp.js` — Cross-platform Node wrappers resolving `unity` (PATH or Unity Hub bundle) and `npx` across Windows, macOS, and Linux.
-- `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json` — Pre-wired MCP servers (`unity`, `aspire`, `codegraph`, `microsoft-learn`, `context7`).
+- `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json` — Pre-wired MCP servers (`unity` with `--cli-tools`, `aspire`, `codegraph`, `microsoft-learn`, `context7`).
+- `.agents/skills/`, `.claude/skills/`, `.cursor/skills/`, `.github/skills/` — All **37 official Unity CLI `1.3.0` skills** (`unity-cli`, `unity-pipeline`, `new-unity-project`, `create-ui`, `light-scene`, `urp-postprocessing`, `build-multiplayer-game`, `initialize-ai-navigation`, `unity-package-management`, etc.).
 
 ## Core Build & Run Commands
 

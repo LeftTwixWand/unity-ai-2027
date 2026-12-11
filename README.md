@@ -10,12 +10,12 @@ Fork this repo, open it in your AI coding agent, and start prompting game featur
 
 | Layer | Official Tooling | Purpose |
 |---|---|---|
-| **Game Engine** | **Unity 6 (`6000.2.8f1`) URP** + `com.unity.pipeline` (`1.1.0`) | Clean Universal 3D (URP) project (`UnityGame/`) with Force-Text YAML, Git LFS, and Unity's official Pipeline server pre-installed. |
-| **Unity MCP & CLI** | **Official Unity CLI (`unity mcp`)** | Replaces legacy community WebSocket relays with Unity's official stdio MCP server + direct `unity command` / `eval` / `recompile` / `test` automation. |
+| **Game Engine** | **Unity 6 (`6000.2.8f1`) URP** + `com.unity.pipeline` (`1.1.0`) + `com.unity.cinemachine` (`3.1.8`) | Clean Universal 3D (URP) project (`UnityGame/`) scaffolded with Unity CLI `1.3.0` (`runInBackground: 1`, URP v10, Force-Text YAML, Git LFS). |
+| **Unity MCP & CLI** | **Official Unity CLI `1.3.0` (`unity mcp --cli-tools`)** | Replaces legacy community WebSocket relays with Unity's official Rust stdio MCP server (exposing both offline CLI tools and live Editor Pipeline tools) + direct `unity command` / `eval` / `recompile` / `test` automation. |
 | **Orchestration & Telemetry** | **.NET Aspire 17 (`aspire agent mcp`)** | Launches `UnityAi.GameBackend` + the Unity Editor (`AddUnity`) with `GAME_BACKEND_URL` auto-injected and live OpenTelemetry logs/traces exposed via MCP. |
 | **Semantic Code Graph** | **CodeGraph MCP (`@colbymchenry/codegraph`)** | Full symbol/caller/impact graph across **both** `.NET` backend services and `UnityGame/Assets/**/*.cs`, **automatically refreshed on every `dotnet build`** via `Directory.Build.props` & `Directory.Build.targets`. |
 | **Live Docs MCP** | **Microsoft Learn MCP + Context7 MCP** | Up-to-date official documentation lookup for .NET, Aspire, C#, and libraries. |
-| **Embedded Agent Skills** | `.claude/`, `.cursor/`, `.agents/`, `CLAUDE.md`, `AGENTS.md` | Pre-installed official `unity-cli` skills, Aspire skills marketplace config, and strict agent verification loops. |
+| **Embedded Agent Skills** | `.agents/`, `.claude/`, `.cursor/`, `.github/`, `CLAUDE.md`, `AGENTS.md` | All **37 official Unity CLI `1.3.0` skills** (`unity-cli`, `unity-pipeline`, `create-ui`, `light-scene`, `urp-postprocessing`, etc.), Aspire skills marketplace config, and strict Play-mode verification loops. |
 
 ---
 

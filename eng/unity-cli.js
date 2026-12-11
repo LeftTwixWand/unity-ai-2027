@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Cross-platform wrapper for the official Unity CLI (`unity`).
- * Resolves `unity` on PATH first, then falls back to standard Unity Hub / standalone CLI locations
- * on Windows, macOS, and Linux so `.mcp.json` and `.vscode/mcp.json` work out-of-the-box for any fork.
+ * Prioritizes `UNITY_CLI_PATH`, `PATH`, and standalone `unity self-update` installs
+ * (`%LOCALAPPDATA%\Unity\bin\unity.exe`, `~/.unity/bin/unity`, Homebrew) over older
+ * Unity Hub bundled binaries so agents always run the newest CLI (1.3.0+).
  */
 const { spawn, spawnSync } = require("node:child_process");
 const fs = require("node:fs");
@@ -24,26 +25,31 @@ function resolveUnityCli() {
   }
 
   const home = os.homedir();
+  const localAppData = process.env.LOCALAPPDATA || path.join(home, "AppData", "Local");
+  const programFiles = process.env.ProgramFiles || "C:\\Program Files";
+
   const candidates =
     process.platform === "win32"
       ? [
-          path.join(process.env.ProgramFiles || "C:\\Program Files", "Unity Hub", "resources", "unity.exe"),
-          path.join(process.env.LOCALAPPDATA || path.join(home, "AppData", "Local"), "Programs", "Unity Hub", "resources", "unity.exe"),
+          path.join(localAppData, "Unity", "bin", "unity.exe"),
           path.join(home, ".unity", "bin", "unity.exe"),
-          path.join(process.env.LOCALAPPDATA || path.join(home, "AppData", "Local"), "Unity", "CLI", "bin", "unity.exe")
+          path.join(localAppData, "Unity", "CLI", "bin", "unity.exe"),
+          path.join(programFiles, "Unity Hub", "resources", "unity.exe"),
+          path.join(localAppData, "Programs", "Unity Hub", "resources", "unity.exe")
         ]
       : process.platform === "darwin"
         ? [
+            path.join(home, ".local", "bin", "unity"),
+            path.join(home, ".unity", "bin", "unity"),
             "/opt/homebrew/bin/unity",
             "/usr/local/bin/unity",
-            "/Applications/Unity Hub.app/Contents/Resources/unity",
-            path.join(home, ".unity", "bin", "unity")
+            "/Applications/Unity Hub.app/Contents/Resources/unity"
           ]
         : [
-            "/usr/local/bin/unity",
-            "/usr/bin/unity",
             path.join(home, ".local", "bin", "unity"),
-            path.join(home, ".unity", "bin", "unity")
+            path.join(home, ".unity", "bin", "unity"),
+            "/usr/local/bin/unity",
+            "/usr/bin/unity"
           ];
 
   for (const candidate of candidates) {
@@ -56,8 +62,7 @@ function resolveUnityCli() {
     "Error: Official Unity CLI ('unity') not found.\n" +
       "Install it via:\n" +
       "  Windows:     irm https://unity.com/install.ps1 | iex\n" +
-      "  macOS/Linux: curl -fsSL https://unity.com/install.sh | bash\n" +
-      "Or install Unity Hub 3.22+."
+      "  macOS/Linux: curl -fsSL https://unity.com/install.sh | bash"
   );
   process.exit(1);
 }

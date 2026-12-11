@@ -5,6 +5,7 @@
       "args": [
         "eng/unity-cli.js",
         "mcp",
+        "--cli-tools",
         "--project-path",
         "./UnityGame"
       ]

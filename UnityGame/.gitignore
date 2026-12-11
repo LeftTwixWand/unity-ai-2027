@@ -2,9 +2,25 @@
 # Unity ignore rules kept current by `unity vcs doctor --fix`. Managed block: edits here are overwritten. To opt out of a rule, negate it below this block (for example `!*.log`).
 *.blend1
 *.blend1.meta
+*.obb
+.dirstamp
+.vsconfig
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
 /ServerData
+/UIElementsSchema/
+/[Aa]ssets/**/TDImportCache.meta
+/[Aa]ssets/**/TDImportCache/
 /[Aa]ssets/AddressableAssetsData/link.xml*
 /[Aa]ssets/Addressables_Temp*
+/[Aa]ssets/GeneratedLocalRepo.meta
+/[Aa]ssets/GeneratedLocalRepo/
+/[Aa]ssets/Plugins/Android/**/*.gradle.backup*
+/[Aa]ssets/Plugins/Android/**/local.properties
+/[Aa]ssets/Resources/PerformanceTestRunInfo.json
+/[Aa]ssets/Resources/PerformanceTestRunInfo.json.meta
+/[Aa]ssets/Resources/PerformanceTestRunSettings.json
+/[Aa]ssets/Resources/PerformanceTestRunSettings.json.meta
 /[Aa]ssets/StreamingAssets/aa*
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Core/Property Providers.meta
@@ -12,6 +28,9 @@
 /[Aa]ssets/Unity.VisualScripting.Generated/VisualScripting.Flow/UnitOptions.db.meta
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 /[Aa]ssets/[Ss]ceneDependencyCache*
+/[Aa]ssets/_Recovery.meta
+/[Aa]ssets/_Recovery/
 InitTestScene*.unity*
 mono_crash.*
+tmpinst-dir.stamp
 # END unity vcs doctor

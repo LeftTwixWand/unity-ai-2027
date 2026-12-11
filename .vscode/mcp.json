@@ -6,6 +6,7 @@
       "args": [
         "${workspaceFolder}/eng/unity-cli.js",
         "mcp",
+        "--cli-tools",
         "--project-path",
         "${workspaceFolder}/UnityGame"
       ]
