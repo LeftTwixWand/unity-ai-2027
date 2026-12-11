@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>c2027a11-7e51-4a90-89b2-61b5e0f41207</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
+  </ItemGroup>
+
+</Project>

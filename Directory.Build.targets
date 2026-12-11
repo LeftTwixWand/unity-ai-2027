@@ -1,0 +1,19 @@
+<Project>
+  <ItemGroup>
+    <_CodeGraphAllSources Include="$(_CodeGraphRepositoryRoot)\src\**\*.cs"
+                          Exclude="$(_CodeGraphRepositoryRoot)\src\**\obj\**;$(_CodeGraphRepositoryRoot)\src\**\bin\**" />
+    <_CodeGraphAllSources Include="$(_CodeGraphRepositoryRoot)\UnityGame\Assets\**\*.cs" />
+  </ItemGroup>
+
+  <!-- Refresh CodeGraph semantic index on build whenever .NET or Unity C# scripts change (serialized across parallel MSBuild nodes) -->
+  <Target Name="RefreshCodeGraph"
+          BeforeTargets="BeforeBuild"
+          Inputs="@(_CodeGraphAllSources);$(MSBuildThisFileDirectory)Directory.Build.props;$(MSBuildThisFileDirectory)Directory.Build.targets"
+          Outputs="$(_CodeGraphStamp)"
+          Condition="'$(DesignTimeBuild)' != 'true' And '$(MSBuildProjectExtension)' == '.csproj' And '$(CI)' != 'true' And '$(CodeGraphRefresh)' != 'false'">
+    <Exec Command="node &quot;$(_CodeGraphRepositoryRoot)/eng/codegraph-refresh.js&quot; &quot;$(_CodeGraphRepositoryRoot)&quot;"
+          WorkingDirectory="$(_CodeGraphRepositoryRoot)"
+          IgnoreStandardErrorWarningFormat="true"
+          ContinueOnError="WarnAndContinue" />
+  </Target>
+</Project>

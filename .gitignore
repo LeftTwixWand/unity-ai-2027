@@ -92,6 +92,7 @@ Directory.Build.local.targets
 # AI Coding Agents, MCP, and CodeGraph local caches
 # =============================================================================
 .codegraph/
+.codegraph.msbuild.lock/
 .aspire/logs/
 .claude/settings.local.json
 tmpclaude*

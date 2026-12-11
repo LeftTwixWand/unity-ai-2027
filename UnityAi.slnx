@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".mcp.json" />
+    <File Path="CLAUDE.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/UnityAi.AppHost/UnityAi.AppHost.csproj" />
+    <Project Path="src/UnityAi.GameBackend/UnityAi.GameBackend.csproj" />
+    <Project Path="src/UnityAi.ServiceDefaults/UnityAi.ServiceDefaults.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet:*)",
+      "Bash(aspire:*)",
+      "Bash(unity:*)",
+      "Bash(node eng/unity-cli.js:*)",
+      "Bash(git:*)",
+      "Bash(npx:*)",
+      "PowerShell(dotnet *)",
+      "PowerShell(aspire *)",
+      "PowerShell(unity *)",
+      "PowerShell(node eng/unity-cli.js *)",
+      "PowerShell(git *)",
+      "PowerShell(npx *)",
+      "mcp__unity__*",
+      "mcp__aspire__*",
+      "mcp__codegraph__*",
+      "mcp__microsoft-learn__*",
+      "mcp__context7__*"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "unity",
+    "aspire",
+    "codegraph",
+    "microsoft-learn",
+    "context7"
+  ],
+  "extraKnownMarketplaces": {
+    "aspire-skills": {
+      "source": {
+        "source": "github",
+        "repo": "microsoft/aspire-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "aspire@aspire-skills": true
+  }
+}
