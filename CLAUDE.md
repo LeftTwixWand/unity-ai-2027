@@ -1,6 +1,6 @@
 # Autonomous AI Agent Instructions (`unity-ai-2027`)
 
-This repository is an autonomous AI game-development template combining **Unity 6 (URP)**, the **Official Unity CLI & Pipeline MCP** (`com.unity.pipeline`), **.NET Aspire 17** (`aspire agent mcp`), and **CodeGraph MCP** (auto-refreshed on every `.NET` build).
+This repository is an autonomous AI game-development template combining **Unity 6 (URP)**, the **Official Unity CLI & Pipeline MCP** (`com.unity.pipeline`), **.NET 11 + Aspire 17** (`aspire agent mcp`), **CodeGraph MCP** (auto-refreshed on every `.NET` build), and **GitHub Actions CI** (`.github/workflows/ci.yml`).
 
 ## Repository Layout
 
@@ -10,7 +10,8 @@ This repository is an autonomous AI game-development template combining **Unity 
 - `src/UnityAi.AppHost/` — .NET Aspire 17 orchestrator (`AddDotnetProject` + `AddUnity` hosting integration).
 - `src/UnityAi.GameBackend/` — ASP.NET Core minimal API + OpenTelemetry + HealthChecks game backend (`/api/status`, `/api/entities`, `/health`).
 - `src/UnityAi.ServiceDefaults/` — Aspire OpenTelemetry, service discovery, resilience, and health-check defaults.
-- `Directory.Build.props` & `Directory.Build.targets` — Central MSBuild configuration + automatic `RefreshCodeGraph` target that initializes/syncs `.codegraph` across both `src/` and `UnityGame/Assets/**/*.cs` on every `dotnet build`.
+- `Directory.Build.props`, `Directory.Build.targets` & `global.json` — Central `.NET 11` (`net11.0`) MSBuild configuration + automatic `RefreshCodeGraph` target that initializes/syncs `.codegraph` across both `src/` and `UnityGame/Assets/**/*.cs` on every `dotnet build`.
+- `.github/workflows/ci.yml` — GitHub Actions CI building `.NET 11`, running `unity projects verify` & `unity vcs doctor`, and running headless `unity test` + `unity build` via `Unity-Technologies/setup-unity-cli@v1` when Unity CI secrets are present.
 - `eng/unity-cli.js` & `eng/npx-mcp.js` — Cross-platform Node wrappers resolving `unity` (PATH or Unity Hub bundle) and `npx` across Windows, macOS, and Linux.
 - `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json` — Pre-wired MCP servers (`unity` with `--cli-tools`, `aspire`, `codegraph`, `microsoft-learn`, `context7`).
 - `.agents/skills/`, `.claude/skills/`, `.cursor/skills/`, `.github/skills/` — All **37 official Unity CLI `1.3.0` skills** (`unity-cli`, `unity-pipeline`, `new-unity-project`, `create-ui`, `light-scene`, `urp-postprocessing`, `build-multiplayer-game`, `initialize-ai-navigation`, `unity-package-management`, etc.).

@@ -12,10 +12,11 @@ Fork this repo, open it in your AI coding agent, and start prompting game featur
 |---|---|---|
 | **Game Engine** | **Unity 6 (`6000.2.8f1`) URP** + `com.unity.pipeline` (`1.1.0`) + `com.unity.cinemachine` (`3.1.8`) | Clean Universal 3D (URP) project (`UnityGame/`) scaffolded with Unity CLI `1.3.0` (`runInBackground: 1`, URP v10, Force-Text YAML, Git LFS). |
 | **Unity MCP & CLI** | **Official Unity CLI `1.3.0` (`unity mcp --cli-tools`)** | Replaces legacy community WebSocket relays with Unity's official Rust stdio MCP server (exposing both offline CLI tools and live Editor Pipeline tools) + direct `unity command` / `eval` / `recompile` / `test` automation. |
-| **Orchestration & Telemetry** | **.NET Aspire 17 (`aspire agent mcp`)** | Launches `UnityAi.GameBackend` + the Unity Editor (`AddUnity`) with `GAME_BACKEND_URL` auto-injected and live OpenTelemetry logs/traces exposed via MCP. |
+| **Orchestration & Telemetry** | **.NET 11 + Aspire 17 (`aspire agent mcp`)** | Launches `UnityAi.GameBackend` + the Unity Editor (`AddUnity`) on `.NET 11` with `GAME_BACKEND_URL` auto-injected and live OpenTelemetry logs/traces exposed via MCP. |
 | **Semantic Code Graph** | **CodeGraph MCP (`@colbymchenry/codegraph`)** | Full symbol/caller/impact graph across **both** `.NET` backend services and `UnityGame/Assets/**/*.cs`, **automatically refreshed on every `dotnet build`** via `Directory.Build.props` & `Directory.Build.targets`. |
 | **Live Docs MCP** | **Microsoft Learn MCP + Context7 MCP** | Up-to-date official documentation lookup for .NET, Aspire, C#, and libraries. |
 | **Embedded Agent Skills** | `.agents/`, `.claude/`, `.cursor/`, `.github/`, `CLAUDE.md`, `AGENTS.md` | All **37 official Unity CLI `1.3.0` skills** (`unity-cli`, `unity-pipeline`, `create-ui`, `light-scene`, `urp-postprocessing`, etc.), Aspire skills marketplace config, and strict Play-mode verification loops. |
+| **GitHub Actions CI** | **`.github/workflows/ci.yml`** (`Unity-Technologies/setup-unity-cli@v1`) | Zero-secret `.NET 11` build + `unity projects verify` + `unity vcs doctor` on every fork/PR, plus full headless Unity test & Linux64 player builds when Unity service-account/license secrets are added. |
 
 ---
 
@@ -38,8 +39,10 @@ unity-ai-2027/
 ├── eng/
 │   ├── unity-cli.js                             # Cross-platform Unity CLI resolver (PATH + Unity Hub fallback)
 │   └── npx-mcp.js                               # Cross-platform npx launcher for Windows/macOS/Linux MCP
-├── Directory.Build.props                        # CodeGraph MSBuild settings + strict .NET 10 defaults
+├── Directory.Build.props                        # CodeGraph MSBuild settings + strict .NET 11 defaults
 ├── Directory.Build.targets                      # RefreshCodeGraph target (auto-indexes src/ + UnityGame/Assets/)
+├── global.json                                  # Pins .NET 11 SDK (11.0.100+ rollForward)
+├── .github/workflows/ci.yml                     # Official Unity CLI + .NET 11 GitHub Actions CI pipeline
 ├── .mcp.json                                    # Claude Code / CLI MCP configuration
 ├── .cursor/mcp.json                             # Cursor MCP configuration
 ├── .vscode/mcp.json                             # VS Code / GitHub Copilot MCP configuration
@@ -64,7 +67,7 @@ unity-ai-2027/
    node eng/unity-cli.js auth status
    node eng/unity-cli.js license list
    ```
-2. **.NET 10 SDK+** & **Aspire CLI (`17.0+`)**:
+2. **.NET 11 SDK** & **Aspire CLI (`17.0+`)**:
    ```powershell
    # Windows
    irm https://aspire.dev/install.ps1 | iex
@@ -134,6 +137,25 @@ Test it from terminal or agent:
 ```bash
 node eng/unity-cli.js recompile --project-path ./UnityGame
 node eng/unity-cli.js command generate_arena --project-path ./UnityGame -- --size 40
+```
+
+---
+
+## GitHub Actions CI (`.github/workflows/ci.yml`)
+
+Unity officially supports GitHub Actions via **`Unity-Technologies/setup-unity-cli@v1`** and **`unity ci init`**. The included workflow runs two stages:
+
+1. **Zero-Secret Verification (runs automatically on every fork, push, and PR):**
+   - Installs the **.NET 11 SDK** (`global.json`) and compiles `UnityAi.slnx` in `Release` mode with warnings-as-errors.
+   - Installs the official `unity` CLI and runs `unity projects verify ./UnityGame` (missing/orphan `.meta` files, duplicate GUIDs, conflict markers, manifest validity) and `unity vcs doctor ./UnityGame` (Force-Text YAML, Git LFS rules, `.gitignore`, UPM lockfile).
+2. **Full Headless Unity Test & `StandaloneLinux64` Build (auto-activates when secrets are set):**
+   Add the following in **GitHub Settings → Secrets and variables → Actions** to enable full Editor test runs (`unity test`) and player builds (`unity build`) with `Library/` caching (`unity cache key`) and seat return (`unity license return`):
+   - `UNITY_SERVICE_ACCOUNT_ID` & `UNITY_SERVICE_ACCOUNT_SECRET` *(from Unity Cloud → Administration → Service accounts)*
+   - `UNITY_LICENSE_SERIAL` *(Unity Pro/Enterprise serial)* **or** repository variable `UNITY_LICENSE_SERVER` *(floating license server URL; note Unity's licensing backend does not allow unattended Unity Personal activation via service accounts in headless CI)*.
+
+To regenerate or shard tests across parallel CI runners later:
+```bash
+node eng/unity-cli.js ci init --project-path ./UnityGame --provider github --shards 4 --dry-run
 ```
 
 ---
