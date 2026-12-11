@@ -1,0 +1,42 @@
+{
+  "mcpServers": {
+    "unity": {
+      "command": "node",
+      "args": [
+        "eng/unity-cli.js",
+        "mcp",
+        "--cli-tools",
+        "--project-path",
+        "./UnityGame"
+      ]
+    },
+    "aspire": {
+      "command": "aspire",
+      "args": [
+        "agent",
+        "mcp"
+      ]
+    },
+    "codegraph": {
+      "command": "node",
+      "args": [
+        "eng/npx-mcp.js",
+        "-y",
+        "@colbymchenry/codegraph@latest",
+        "serve",
+        "--mcp"
+      ]
+    },
+    "microsoft-learn": {
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "context7": {
+      "command": "node",
+      "args": [
+        "eng/npx-mcp.js",
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ]
+    }
+  }
+}
