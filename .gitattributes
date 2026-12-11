@@ -1,0 +1,48 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Unity YAML assets must stay LF and use UnityYAMLMerge when configured
+*.unity text eol=lf merge=unityyamlmerge
+*.prefab text eol=lf merge=unityyamlmerge
+*.asset text eol=lf merge=unityyamlmerge
+*.mat text eol=lf merge=unityyamlmerge
+*.anim text eol=lf merge=unityyamlmerge
+*.controller text eol=lf merge=unityyamlmerge
+*.overrideController text eol=lf merge=unityyamlmerge
+*.physicMaterial text eol=lf merge=unityyamlmerge
+*.physicsMaterial2D text eol=lf merge=unityyamlmerge
+*.playable text eol=lf merge=unityyamlmerge
+*.mask text eol=lf merge=unityyamlmerge
+*.shadergraph text eol=lf
+*.shadersubgraph text eol=lf
+*.meta text eol=lf
+
+# C# / .NET / Config files
+*.cs text
+*.csproj text
+*.props text
+*.targets text
+*.slnx text
+*.json text
+*.md text
+*.yml text
+*.yaml text
+
+# Common binary game assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.exr binary
+*.hdr binary
+*.psd binary
+*.fbx binary
+*.obj binary
+*.blend binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.cubemap binary
+*.lighting binary
